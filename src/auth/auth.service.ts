@@ -31,7 +31,7 @@ export class AuthService {
 
        return {
         ...user,
-        token: this.getJwtToken({ email: user.email })
+        token: this.getJwtToken({ id: user.id })
       }
       
     } catch (error) {
@@ -53,9 +53,16 @@ export class AuthService {
 
     return {
       ...user,
-      token: this.getJwtToken({ email: user.email })
+      token: this.getJwtToken({ id: user.id })
     }
 
+  }
+
+  async checkAuthStatus(user: User){
+    return {
+      ...user,
+      token: this.getJwtToken({ id: user.id })
+    }
   }
 
   private getJwtToken(payload: JwtPayload){
